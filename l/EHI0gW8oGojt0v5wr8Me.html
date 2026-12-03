@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>보호된 문서</title>
+<style>
+body{margin:0;background:#fff;color:#111827;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:22px}
+p{margin:0;font-size:14px;color:#4B5563;line-height:1.6}
+input{padding:12px;border:1px solid #D1D5DB;border-radius:6px;font:inherit;font-size:16px}
+button{padding:12px;border:0;border-radius:6px;background:#1F4FD1;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.err{color:#C2410C}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form id="lf" autocomplete="off">
+    <h1>보호된 문서</h1>
+    <p>전달받으신 열람 비밀번호를 넣어 주세요.</p>
+    <input id="pw" type="password" aria-label="열람 비밀번호" autofocus>
+    <p class="err" id="lerr" hidden></p>
+    <button type="submit">열기</button>
+  </form>
+</div>
+<script>
+// 사장님 리포트 링크: 엑세스 AD Agent가 발급. 리포트 HTML을 비밀번호(AES-GCM)로 잠근다.
+const ENC = {"salt":"3VyG07v9/LU2pZOhTXzVvA==","iv":"dfqdIwli6rFUsYTf","it":250000,"ct":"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"};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function decrypt(pw) {
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(ENC.salt), iterations: ENC.it, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ENC.iv) }, key, b64(ENC.ct));
+  return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+}
+document.getElementById('lf').addEventListener('submit', async e => {
+  e.preventDefault();
+  let P;
+  try { P = await decrypt(document.getElementById('pw').value.trim()); }
+  catch { const er = document.getElementById('lerr'); er.textContent = '비밀번호가 맞지 않습니다.'; er.hidden = false; return; }
+  if (Date.now() > new Date(P.expires).getTime()) {
+    document.getElementById('lf').innerHTML = '<h1>열람 기간이 끝났습니다</h1><p>이 문서는 ' + esc(P.expires.slice(0, 10)) + '까지 볼 수 있었습니다. 담당자에게 새 링크를 요청해 주세요.</p>';
+    return;
+  }
+  const stamp = `<div style="max-width:430px;margin:0 auto;padding:12px 24px 32px;font:11px/1.6 sans-serif;color:#4B5563">문서번호 ${esc(P.docNo)} · 받는 분 ${esc(P.recipient)} · 발급 ${esc(P.issuer)} · ${esc(P.expires.slice(0, 10))}까지 열람</div>`;
+  document.open(); document.write(P.html.replace('</body>', stamp + '</body>')); document.close();
+});
+</script>
+</body>
+</html>
